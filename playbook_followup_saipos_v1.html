@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playbook de Follow UP - SAIPOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --saipos-primary: #FF6B35;
+            --saipos-secondary: #004E89;
+            --saipos-dark: #1A1A2E;
+            --saipos-light: #F7F7F7;
+            --saipos-accent: #00D4AA;
+            --saipos-warning: #FFB800;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: var(--saipos-dark);
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--saipos-secondary) 0%, var(--saipos-primary) 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--saipos-primary);
+        }
+
+        .card h2 {
+            color: var(--saipos-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--saipos-light);
+        }
+
+        .card h3 {
+            color: var(--saipos-primary);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .metric {
+            background: linear-gradient(135deg, var(--saipos-primary), var(--saipos-secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .step {
+            background: var(--saipos-light);
+            padding: 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 3px solid var(--saipos-primary);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: var(--saipos-primary);
+            color: white;
+            border-radius: 50%;
+            line-height: 35px;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: var(--saipos-secondary);
+            margin: 0.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+
+        th {
+            background: var(--saipos-secondary);
+            color: white;
+            padding: 0.9rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.9rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: var(--saipos-light);
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 0.7rem 0.7rem 0.7rem 2.5rem;
+            margin: 0.4rem 0;
+            background: var(--saipos-light);
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0.7rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            background: var(--saipos-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.2rem;
+        }
+
+        .badge-hot { background: #FF6B35; color: white; }
+        .badge-warm { background: #FFB800; color: white; }
+        .badge-cold { background: #004E89; color: white; }
+
+        .alert {
+            padding: 1rem 1.2rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            border-color: #FF9800;
+            color: #e65100;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border-color: #2196F3;
+            color: #0d47a1;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            border-color: #4CAF50;
+            color: #1b5e20;
+        }
+
+        .temp-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .temp-card {
+            padding: 1.2rem;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+        }
+
+        .temp-hot { background: #FF6B35; }
+        .temp-warm { background: #FFB800; }
+        .temp-cold { background: #004E89; }
+
+        .video-section {
+            background: linear-gradient(135deg, #004E89, #FF6B35);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .video-section h3 {
+            color: white;
+            margin: 0 0 1rem 0;
+        }
+
+        .video-links {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .video-link {
+            background: rgba(255,255,255,0.15);
+            padding: 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            display: block;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .video-link:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.6);
+            transform: translateX(5px);
+        }
+
+        .video-link strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .priority-box {
+            background: var(--saipos-light);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--saipos-accent);
+            margin: 1rem 0;
+        }
+
+        .priority-box strong {
+            color: var(--saipos-secondary);
+            font-size: 1.1rem;
+        }
+
+        .two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .action-box {
+            padding: 1.5rem;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .action-reprogram {
+            background: linear-gradient(135deg, #FFB800, #FF8A00);
+        }
+
+        .action-complete {
+            background: linear-gradient(135deg, #00D4AA, #00A896);
+        }
+
+        .action-box h4 {
+            margin: 0 0 0.8rem 0;
+            font-size: 1.2rem;
+        }
+
+        .highlight-box {
+            background: #fff8e1;
+            border: 2px solid #FFB800;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .highlight-box strong {
+            color: var(--saipos-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+            .two-cols {
+                grid-template-columns: 1fr;
+            }
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>📋 Playbook de Follow UP - Time Comercial SAIPOS</h1>
+            <p>Guia prático para acompanhamento pós-demonstração</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- OBJETIVO -->
+        <div class="card">
+            <h2>🎯 Objetivo</h2>
+            <p style="font-size: 1.05rem;">
+                Garantir que o time comercial mantenha um <strong>ciclo de ganho rápido e eficiente</strong>, 
+                com processo padronizado e fácil de acompanhar.
+            </p>
+        </div>
+
+        <!-- MÉTRICAS -->
+        <div class="card">
+            <h2>📊 Metas e Métricas</h2>
+            
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-label">Ciclo de Ganho</div>
+                    <div class="metric-value">4 dias</div>
+                    <div class="metric-label">Após a demo</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Ou</div>
+                    <div class="metric-value">6 dias</div>
+                    <div class="metric-label">Desde criação do lead</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Meta</div>
+                    <div class="metric-value">~80%</div>
+                    <div class="metric-label">Ganhos em 4 dias</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">FUP Diário</div>
+                    <div class="metric-value">2x</div>
+                    <div class="metric-label">Blocos por dia</div>
+                </div>
+            </div>
+
+            <h3>⏱️ Tempo Ideal por Etapa</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etapa</th>
+                        <th>Prazo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Decisão</strong></td>
+                        <td><span class="badge badge-hot">Até 2 dias</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pagamento</strong></td>
+                        <td><span class="badge badge-warm">Até 1 dia</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Informações Pendentes + Formulário</strong></td>
+                        <td><span class="badge badge-cold">Até 1 dia</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PROCESSO PASSO A PASSO -->
+        <div class="card">
+            <h2>🔄 Processo Passo a Passo</h2>
+
+            <h3>1. Antes de Encerrar a Demo</h3>
+            <ul class="checklist">
+                <li>Agendar follow-up com dia e horário específicos (não aceitar "te ligo depois")</li>
+                <li>Reservar no calendário imediatamente</li>
+                <li>Se retorno > 2 dias: programar mensagens de nutrição</li>
+            </ul>
+
+            <h3>2. Criar e Enviar Orçamento</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Preencher Itens de Linha</div>
+                    <p style="font-size: 0.9rem; margin-top: 0.3rem;">Na HubSpot</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Criar Orçamento</div>
+                    <p style="font-size: 0.9rem; margin-top: 0.3rem;">Gerar link</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Enviar via Blip</div>
+                    <p style="font-size: 0.9rem; margin-top: 0.3rem;">Link gerado</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Categorizar Lead</div>
+                    <p style="font-size: 0.9rem; margin-top: 0.3rem;">Temperatura</p>
+                </div>
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>⏰ Prazo:</strong> Fazer no mesmo dia da demo ou até o próximo FUP
+            </div>
+
+            <h3>🌡️ Categorização de Temperatura</h3>
+            <div class="temp-cards">
+                <div class="temp-card temp-hot">
+                    <div style="font-size: 2rem;">🔥</div>
+                    <strong>QUENTE</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Alto interesse, pronto para fechar</p>
+                </div>
+                <div class="temp-card temp-warm">
+                    <div style="font-size: 2rem;">🌡️</div>
+                    <strong>MORNO</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Interesse moderado, precisa de acompanhamento</p>
+                </div>
+                <div class="temp-card temp-cold">
+                    <div style="font-size: 2rem;">❄️</div>
+                    <strong>FRIO</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Baixo interesse, nutrição contínua necessária</p>
+                </div>
+            </div>
+
+            <h3>3. Criar Tarefas na HubSpot</h3>
+            <ul class="checklist">
+                <li>Criar tarefa para data/horário agendado</li>
+                <li>Usar Lista de Tarefas automática</li>
+                <li>Clicar em <strong>INICIAR [X] TAREFAS</strong> para ativar fila</li>
+            </ul>
+
+            <h3>4. Executar Cadência de Follow-up</h3>
+            <div class="highlight-box">
+                <strong>📞 Ligações:</strong> 4 tentativas por tarefa antes de reprogramar
+            </div>
+            <div class="highlight-box">
+                <strong>💬 Mensagens via Blip:</strong> Seguir cadência pré-definida (usar Respostas Rápidas)
+            </div>
+            <div class="highlight-box">
+                <strong>🌱 Nutrição:</strong> Se retorno > 2 dias, enviar mensagens intermediárias
+            </div>
+        </div>
+
+        <!-- GESTÃO DE TAREFAS -->
+        <div class="card">
+            <h2>⚙️ Gestão de Tarefas</h2>
+
+            <div class="two-cols">
+                <div class="action-box action-reprogram">
+                    <h4>🔄 Reprogramar</h4>
+                    <p><strong>Quando:</strong> Não houve contato produtivo após 4 tentativas</p>
+                    <p style="margin-top: 0.5rem;"><strong>O que fazer:</strong> Seguir fluxograma de reprogramações</p>
+                </div>
+                <div class="action-box action-complete">
+                    <h4>✅ Concluir</h4>
+                    <p><strong>Quando:</strong> Negócio fechado (win) ou perdido (lost)</p>
+                    <p style="margin-top: 0.5rem;"><strong>O que fazer:</strong> Concluir tarefa e atualizar status</p>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>⚠️ Importante:</strong> Leads Frios/Mornos devem continuar recebendo follow-up até conclusão (win ou lost)
+            </div>
+        </div>
+
+        <!-- PRIORIDADES -->
+        <div class="card">
+            <h2>🎯 Prioridades Durante FUP</h2>
+
+            <div class="priority-box">
+                <strong>1ª Prioridade:</strong> Ligações para leads em tentativa de contato
+            </div>
+            <div class="priority-box">
+                <strong>2ª Prioridade:</strong> Envio de mensagens conforme cadência
+            </div>
+            <div class="priority-box">
+                <strong>3ª Prioridade:</strong> Mensagens de nutrição (para FUP > 2 dias)
+            </div>
+
+            <h3>📅 Rotina Diária</h3>
+            <ul class="checklist">
+                <li>Reservar <strong>2 blocos de FUP</strong> ao longo do dia</li>
+                <li>Executar tarefas na ordem da fila automática</li>
+                <li>Registrar TODAS as interações na HubSpot (ligações + mensagens Blip)</li>
+            </ul>
+
+            <h3>💬 Leads Respondendo via Blip</h3>
+            <div class="alert alert-success">
+                <strong>Atenção:</strong> Se lead está em negociação ativa pelo Blip, ligações não são obrigatórias, 
+                mas <strong>todas as interações devem ser registradas na HubSpot</strong>
+            </div>
+        </div>
+
+        <!-- REGISTRO E COMPLIANCE -->
+        <div class="card">
+            <h2>📝 Registro Obrigatório</h2>
+            
+            <div class="alert alert-warning">
+                <strong>⚠️ OBRIGATÓRIO:</strong> Registrar no histórico da HubSpot todas as ligações e mensagens via Blip
+            </div>
+
+            <h3>O que registrar:</h3>
+            <ul class="checklist">
+                <li>Todas as tentativas de ligação</li>
+                <li>Mensagens enviadas via Blip</li>
+                <li>Respostas recebidas</li>
+                <li>Compromissos agendados</li>
+                <li>Objeções levantadas</li>
+            </ul>
+        </div>
+
+        <!-- VÍDEOS DE AJUDA -->
+        <div class="video-section">
+            <h3>🎥 Vídeos de Ajuda</h3>
+            <div class="video-links">
+                <a href="https://www.loom.com/share/10ad08fe9aff4f30bc59112aa4d83c23" target="_blank" class="video-link">
+                    <strong>📹 Adicionando Itens de Linha e Criando Orçamentos</strong>
+                    <span style="font-size: 0.9rem;">Clique para assistir →</span>
+                </a>
+                <a href="https://www.loom.com/share/6298be7b1d514a7b8b6c10d15c386038" target="_blank" class="video-link">
+                    <strong>📹 Cadastrando e Realizando Tarefas Automáticas na HubSpot</strong>
+                    <span style="font-size: 0.9rem;">Clique para assistir →</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- CHECKLIST RESUMIDO -->
+        <div class="card">
+            <h2>✅ Checklist Diário do Closer</h2>
+
+            <h3>Após cada demo:</h3>
+            <ul class="checklist">
+                <li>FUP agendado (dia/horário específico)</li>
+                <li>Orçamento criado e enviado</li>
+                <li>Lead categorizado (Quente/Morno/Frio)</li>
+                <li>Tarefa criada na HubSpot</li>
+            </ul>
+
+            <h3>Durante o FUP:</h3>
+            <ul class="checklist">
+                <li>2 blocos de FUP reservados no dia</li>
+                <li>4 tentativas por tarefa</li>
+                <li>Mensagens via Blip conforme cadência</li>
+                <li>Registros na HubSpot atualizados</li>
+                <li>Continuar até win ou lost</li>
+            </ul>
+
+            <h3>Meta:</h3>
+            <ul class="checklist">
+                <li>Fechar em até 4 dias após demo</li>
+                <li>~80% dos ganhos nesse período</li>
+            </ul>
+        </div>
+
+        <!-- RESUMO FINAL -->
+        <div class="card" style="background: linear-gradient(135deg, #FF6B35 0%, #004E89 100%); color: white; border: none;">
+            <h2 style="color: white; border-bottom-color: rgba(255,255,255,0.3);">💡 Resumo: O que você precisa fazer</h2>
+            <div style="font-size: 1.05rem; line-height: 2;">
+                <p><strong>1.</strong> Agendar FUP antes de encerrar a demo (dia/hora exata)</p>
+                <p><strong>2.</strong> Criar e enviar orçamento no mesmo dia</p>
+                <p><strong>3.</strong> Categorizar lead e criar tarefas na HubSpot</p>
+                <p><strong>4.</strong> Fazer 4 tentativas de ligação por tarefa</p>
+                <p><strong>5.</strong> Enviar mensagens via Blip conforme cadência</p>
+                <p><strong>6.</strong> Registrar TUDO na HubSpot</p>
+                <p><strong>7.</strong> Continuar até fechar (win) ou perder (lost)</p>
+                <p><strong>8.</strong> Meta: fechar em até 4 dias</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
